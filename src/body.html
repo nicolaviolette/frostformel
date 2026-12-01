@@ -1,0 +1,95 @@
+<div id="menu" class="screen">
+  <div class="menu-card">
+    <canvas id="logoDino" width="360" height="120"></canvas>
+    <h1>FROSTFORMEL</h1>
+    <div class="sub">Das Mathe-Rätselspiel auf der Polarstation Nordlicht · Klasse 5 bis 13</div>
+    <label class="namelbl">Dein Name <input id="pname" maxlength="16" autocomplete="off"></label>
+    <div class="label">Farbe</div>
+    <div id="colors" class="swatches"></div>
+    <div class="label">Accessoire</div>
+    <div id="species" class="species"></div>
+    <div class="label">Ansicht</div>
+    <div class="viewsel"><button id="v2d" class="on">🗺️ 2D Draufsicht</button><button id="v3d">🧊 3D</button></div>
+    <div class="btns">
+      <button id="btnSolo" class="big">🐧 Spielen mit Bots</button>
+      <button id="btnExplore" class="big explore">📐 Übungsmodus (nur Aufgaben, ohne Schummler)</button>
+      <button id="btnHost" class="big">🌐 Online-Raum für die Klasse erstellen</button>
+      <div class="join"><input id="joinCode" placeholder="RAUM-CODE" maxlength="5" autocomplete="off"><button id="btnJoin">Beitreten</button></div>
+    </div>
+    <button id="btnMenuHelp" class="ghostbtn">Wie spielt man?</button>
+    <div id="help" class="help hidden">
+      <p><b>Die Geschichte:</b> Auf der Polarforschungsstation Nordlicht ist einiges kaputt. Die <b>Crew-Pinguine</b> reparieren alles, indem sie an den Stationen (gelbe <b>!</b>) Mathe-Aufgaben lösen. Jede Aufgabe ist in unter 30 Sekunden schaffbar.</p>
+      <p>Vor dem Start wählt der Host <b>Klasse</b> und <b>Thema</b> – z. B. Klasse 12 · Normalverteilung oder alle Themen der Klasse 7 gemischt.</p>
+      <p><b>Falsch gerechnet?</b> Kein Problem: Du siehst den Lösungsweg und bekommst eine neue Aufgabe zum selben Thema.</p>
+      <p><b>Schummel-Pinguine</b> frieren Crew-Mitglieder in Eisblöcke ein, rutschen durch Lüftungsschächte und sabotieren (Schneesturm-Stromausfall, Funkstörung) – aber auch sie müssen dafür rechnen!</p>
+      <p>Wer einen Eisblock findet, meldet ihn. Dann wird diskutiert und abgestimmt. Wer rausgewählt wird, treibt auf einer Eisscholle davon. 🌊 Die Crew gewinnt, wenn alle Aufgaben gelöst oder alle Schummler enttarnt sind.</p>
+      <p><b>Steuerung:</b> WASD/Pfeile laufen · E benutzen · R melden · Q einfrieren · V Schacht · M Karte. Auf dem Handy: linke Bildschirmhälfte = Joystick.</p>
+      <p>Am Ende gibt es eine <b>Auswertung</b>: wie viele Aufgaben richtig waren und welche Themen du nochmal üben solltest.</p>
+    </div>
+  </div>
+</div>
+
+<div id="lobby" class="screen hidden">
+  <div class="lobby-card">
+    <h2>Lobby · Kantine der Station Nordlicht</h2>
+    <div id="roomInfo"></div>
+    <div class="lobbycols">
+      <div><div class="label">Pinguine im Raum</div><div id="plist"></div></div>
+      <div><div class="label">Einstellungen</div><div id="settingsBox"></div></div>
+    </div>
+    <div class="lobbybtns">
+      <button id="btnStart" class="big">▶ Spiel starten</button>
+      <div id="waitHost" class="hidden">Warte, bis der Host startet …</div>
+      <button id="btnLeave" class="ghostbtn">Verlassen</button>
+    </div>
+  </div>
+</div>
+
+<div id="game" class="screen hidden">
+  <canvas id="cv"></canvas>
+  <canvas id="gl" class="hidden"></canvas>
+  <canvas id="ov" class="hidden"></canvas>
+  <div id="joyzone"></div>
+  <div id="joy"><div id="joyKnob"></div></div>
+  <div id="hud">
+    <div id="taskPanel">
+      <div class="progwrap"><div id="progbar"></div><span>Station repariert</span></div>
+      <button id="taskToggle">Aufgaben ▾</button>
+      <div id="tasklist"></div>
+    </div>
+    <div id="roomLabel"></div>
+    <div id="banner" class="hidden"></div>
+    <div id="prompt"></div>
+    <button id="btnMap" title="Karte (M)">🗺️</button>
+    <button id="btnQuit" title="Zum Menü">✕</button>
+    <button id="btnView" title="2D/3D umschalten">3D</button>
+    <div id="actions">
+      <div id="ventNav" class="hidden"><button id="ventL">◀</button><button id="ventR">▶</button></div>
+      <div id="sabMenu" class="hidden"><button id="sabLights">❄️ Schneesturm (Licht aus)</button><button id="sabComms">📡 Funkstörung</button></div>
+      <button id="bSab" class="act sab hidden">🌨️<span>Sabotage</span><small></small></button>
+      <button id="bVent" class="act vent hidden">🕳️<span>Schacht</span><small>V</small></button>
+      <button id="bKill" class="act kill hidden">🧊<span>Einfrieren</span><small>Q</small></button>
+      <button id="bReport" class="act report">📣<span>Melden</span><small>R</small></button>
+      <button id="bUse" class="act use">✋<span>Benutzen</span><small>E</small></button>
+    </div>
+    <div id="mapwrap" class="hidden"><div id="mapTitle"></div><canvas id="minimap"></canvas></div>
+  </div>
+  <div id="fade"></div>
+</div>
+
+<div id="modal" class="hidden"><div class="mbox"><div class="mhead"><span id="mtitle"></span><button id="mclose">✕</button></div><div id="mbody"></div></div></div>
+<div id="reveal" class="overlay hidden"></div>
+<div id="meeting" class="overlay hidden">
+  <div class="meetbox">
+    <div id="mhead"></div>
+    <div id="mtimer"></div>
+    <div class="meetcols">
+      <div><div id="mgrid"></div><button id="mskip">Abstimmung überspringen</button><div class="mhint">Klicke einen Pinguin an und bestätige deine Stimme.</div></div>
+      <div class="mchat"><div id="mchatlog"></div><input id="mchatin" maxlength="140" autocomplete="off"></div>
+    </div>
+  </div>
+</div>
+<div id="ejectOv" class="overlay hidden"><canvas id="ejectCv"></canvas><div id="ejectTxt"></div></div>
+<div id="endOv" class="overlay hidden"></div>
+<div id="deathOv" class="overlay hidden"></div>
+<div id="toast"></div>
